@@ -6,7 +6,7 @@ window.APP_CONFIG = {
   supabaseKey: 'sb_publishable_wsRieozStJQZSygro2I4pg_G_cvp-fa',
 
   // 카카오톡 채널 (심사 통과 후 채널 URL 입력, 예: https://pf.kakao.com/_xxxxx)
-  kakaoChannelUrl: '',
+  kakaoChannelUrl: 'https://pf.kakao.com/_mzIxmX',
 
   // 화면 하단 티커에 쓰는 실제 수치 (모르면 null)
   plannerCount: 30,          // 오늘에셋 설계사 활동 인원
