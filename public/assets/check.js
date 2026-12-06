@@ -162,7 +162,7 @@
         <h2>기초 진단표를 받을 정보를 알려주세요</h2>
         <p class="qsub">${esc(msg)}</p>
         <label class="field">이름<input id="nm" autocomplete="name" maxlength="20" value="${esc(c.name || '')}" placeholder="이름을 입력해 주세요"></label>
-        <label class="field">휴대전화 번호<input id="ph" inputmode="numeric" autocomplete="tel" maxlength="13" value="${esc(c.phone || '')}" placeholder="숫자만 입력 (예: 01012345678)"></label>
+        <label class="field">휴대전화 번호<input id="ph" inputmode="numeric" autocomplete="tel" maxlength="16" value="${esc(c.phone || '')}" placeholder="숫자만 입력 (예: 01012345678)"></label>
         <label class="field">나이대<select id="ag">${['', '20대', '30대', '40대', '50대', '60대 이상'].map(v => `<option value="${v}" ${c.age === v ? 'selected' : ''}>${v || '선택해 주세요'}</option>`).join('')}</select></label>
         <p class="err" id="err" aria-live="polite"></p>
         <div class="navrow">
@@ -176,7 +176,7 @@
 
   async function submit() {
     const name = app.querySelector('#nm').value.trim();
-    const phone = app.querySelector('#ph').value.replace(/\D/g, '');
+    const phone = app.querySelector('#ph').value.replace(/\D/g, '').replace(/^82(?=1)/, '0'); // 자동완성 +82 10… 형식도 받아요
     const age = app.querySelector('#ag').value;
     state.contact = { name, phone, age };
     const err = app.querySelector('#err');
