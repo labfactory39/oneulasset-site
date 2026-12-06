@@ -1,5 +1,6 @@
 # oneulasset.com
 
+
 - `public/` : 실제 사이트 파일 (Cloudflare에 그대로 올라가요)
   - `index.html` 홈, `check.html` 일하는 이유 진단 설문, `admin.html` 신청 관리, `privacy.html` 개인정보처리방침
   - `assets/config.js` : Supabase 연결값, 카카오톡 채널 주소, 실제 수치(설계사 수 등)
