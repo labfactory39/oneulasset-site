@@ -22,13 +22,11 @@ h1{font-size:clamp(40px,11vw,60px);line-height:1.2;font-weight:900;letter-spacin
 h1 em{font-style:normal;color:#4f7dff}
 .sub{display:inline-block;background:#fff;color:var(--ink);font-size:clamp(17px,4.6vw,24px);padding:8px 14px;margin-top:22px;letter-spacing:-.5px}
 .sub b{font-weight:900}
-.card{background:#fff;color:var(--ink);margin:32px auto 0;text-align:left}
-.card h2{font-size:15px;font-weight:700;color:var(--mute);padding:14px 20px;border-bottom:1px solid var(--line)}
-.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:13px 20px;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.row p{font-size:16px;color:var(--sub)}
-.row b{font-size:20px;font-weight:900;letter-spacing:-.5px;text-align:right}
-.row b small{display:block;font-size:12px;font-weight:700;color:#0f8a4b;margin-top:2px}
+.proof{margin:32px -8px 0;background:#fff;padding:8px}
+.proof img{display:block;width:100%;height:auto}
+.proof figcaption{color:var(--mute);font-size:13px;padding:12px 8px 6px;text-align:left}
+.proof figcaption b{display:block;color:var(--ink);font-size:18px;font-weight:900;margin-bottom:2px}
+.disc{color:#7d8697;font-size:12px;margin-top:10px}
 .go{display:flex;align-items:center;justify-content:center;min-height:68px;margin-top:28px;border-radius:999px;background:var(--brand);color:#fff;font-size:clamp(20px,5.6vw,26px);font-weight:900;text-decoration:none;letter-spacing:-.5px;box-shadow:0 10px 30px rgba(29,78,216,.45)}
 .note{color:#9aa3b2;font-size:14px;margin-top:16px}
 .legal{max-width:560px;margin:0 auto;padding:28px 20px 40px;border-top:1px solid #222;color:#8a94a6;font-size:13px;line-height:1.8}
@@ -43,14 +41,11 @@ h1 em{font-style:normal;color:#4f7dff}
   <h1>나도 <em>영업</em>으로<br>사업할 수 있을까?</h1>
   <p class="sub">영업을 시작하기 전에 <b>먼저 확인해보세요.</b></p>
 
-  <div class="card">
-    <h2>오늘에셋에서 시작하면 · 에즈금융서비스 로드지점</h2>
-    <div class="row"><p>입문 교육</p><b>1개월<small>자격시험까지 준비</small></b></div>
-    <div class="row"><p>정착지원비</p><b>300만원<small>지급 조건은 설명회 안내</small></b></div>
-    <div class="row"><p>첫 고객 동행</p><b>전담 관리자 8명</b></div>
-    <div class="row"><p>함께하는 팀원</p><b>30명</b></div>
-    <div class="row"><p>성장 경로</p><b>설계사 → 팀장 → 지점</b></div>
-  </div>
+  <figure class="proof">
+    <img src="assets/income-2025.jpg" width="1100" height="636" alt="2025년 1월~12월 사업소득 원천징수영수증, 연간 지급 총액 1,030,196,013원">
+    <figcaption><b>2025년 연간 지급 총액 10억 3,019만원</b>사업소득 원천징수영수증 · 실제 지급 내역</figcaption>
+  </figure>
+  <p class="disc">개인의 실제 실적이며, 같은 수입을 보장하지 않습니다.</p>
 
   <a class="go" href="check.html" data-cta="main">영업 시작해도 되는지 확인하기</a>
   <p class="note">무료 · 11개 질문 · 약 3분 · 결과 바로 확인</p>
