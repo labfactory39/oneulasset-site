@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>진단 신청 관리 | 오늘에셋</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+body{background:var(--soft)}
+main{max-width:1280px;margin:0 auto;padding:24px 16px 64px}
+.box{background:#fff;border-radius:16px;padding:24px}
+.login{max-width:420px;margin:60px auto}
+.login h1{font-size:24px;font-weight:900;margin-bottom:16px}
+.field{display:block;font-weight:700;font-size:14px;margin-top:14px}
+.field input{display:block;width:100%;height:48px;margin-top:6px;border:1px solid #d5dae4;border-radius:10px;padding:0 14px;font:inherit;font-weight:400}
+.msg{color:#b91c1c;min-height:22px;margin-top:10px;font-size:14px}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.head h1{font-size:22px;font-weight:900}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.kpis div{background:#fff;border-radius:14px;padding:16px}.kpis b{display:block;font-size:26px}.kpis span{color:var(--mute);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tools button{height:40px;padding:0 14px;border-radius:999px;border:1px solid #d5dae4;background:#fff;font:inherit;cursor:pointer}
+.tools button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tbl{overflow-x:auto;background:#fff;border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:1080px;font-size:14px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f8fafc;font-weight:700;white-space:nowrap}
+.t{display:inline-block;min-width:28px;text-align:center;border-radius:8px;padding:2px 8px;font-weight:700}
+.tA{background:#dbeafe;color:#1e3a8a}.tB{background:#dcfce7;color:#14532d}.tC{background:#f1f5f9;color:#334155}
+select,textarea{font:inherit;font-size:14px;border:1px solid #d5dae4;border-radius:8px;padding:6px}
+textarea{width:180px;min-height:38px}
+details summary{cursor:pointer;color:var(--brand)}
+.ans{margin:6px 0 0;padding-left:16px;color:var(--sub);max-width:360px}
+.small{color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="./">오늘<span>에셋</span></a><button class="btn btn-ghost" id="out" hidden style="min-height:40px;font-size:14px">로그아웃</button></div></header>
+<main id="app"></main>
+<script src="assets/vendor/supabase.js"></script>
+<script src="assets/config.js"></script>
+<script>
+(function(){
+  const C = window.APP_CONFIG || {};
+  const app = document.getElementById('app');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  if (!(window.supabase && C.supabaseUrl && C.supabaseKey)) { app.innerHTML = '<div class="box login"><h1>관리자</h1><p>Supabase 연결 정보(config.js)를 먼저 채워 주세요.</p></div>'; return; }
+  const sb = supabase.createClient(C.supabaseUrl, C.supabaseKey);
+  const ST = { new:'연락 전', contacted:'통화 완료', scheduled:'일정 잡음', met:'면담·상담 완료', hired:'위촉', consulted:'계약·상담 진행', closed:'종료' };
+  const TY = { A:'채용', B:'상담', C:'관계' };
+  let rows = [], filter = 'all', sort = 'new';
+  const fmt = s => new Date(s).toLocaleString('ko-KR', { timeZone:'Asia/Seoul', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false });
+  const ph = p => (p||'').replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
+
+  function login(msg){
+    app.innerHTML = `<form class="box login" id="f"><h1>진단 신청 관리</h1>
+      <label class="field">이메일<input id="em" type="email" autocomplete="username" required></label>
+      <label class="field">비밀번호<input id="pw" type="password" autocomplete="current-password" required></label>
+      <p class="msg">${esc(msg||'')}</p><button class="btn btn-primary" style="width:100%">로그인</button></form>`;
+    app.querySelector('#f').onsubmit = async e => { e.preventDefault();
+      const { error } = await sb.auth.signInWithPassword({ email: app.querySelector('#em').value, password: app.querySelector('#pw').value });
+      if (error) return login('이메일 또는 비밀번호를 확인해 주세요.'); load(); };
+  }
+
+  async function load(){
+    const { data: s } = await sb.auth.getSession(); if (!s.session) return login();
+    document.getElementById('out').hidden = false;
+    const { data: ok } = await sb.rpc('oneul_is_admin'); if (!ok) return login('관리자로 등록되지 않은 계정이에요.');
+    const { data, error } = await sb.from('oneul_responses').select('*').order('created_at', { ascending:false }).limit(2000);
+    if (error) return login('목록을 불러오지 못했어요.');
+    rows = data; draw();
+  }
+
+  function draw(){
+    const m = new Date(); const mk = r => new Date(r.created_at).getMonth() === m.getMonth() && new Date(r.created_at).getFullYear() === m.getFullYear();
+    const month = rows.filter(mk);
+    let list = rows.filter(r => filter === 'all' ? true : filter === 'todo' ? r.status === 'new' : r.type === filter);
+    if (sort === 'a') list = list.slice().sort((x,y) => y.score_a - x.score_a);
+    if (sort === 'b') list = list.slice().sort((x,y) => y.score_b - x.score_b);
+    app.innerHTML = `
+      <div class="head"><h1>진단 신청 관리</h1><button class="btn btn-ghost" id="csv" style="min-height:40px;font-size:14px">CSV 내려받기</button></div>
+      <div class="kpis">
+        <div><b>${month.length}</b><span>이번 달 진단</span></div>
+        <div><b>${month.filter(r=>r.type==='A').length}</b><span>채용 후보(A)</span></div>
+        <div><b>${month.filter(r=>r.type==='B').length}</b><span>상담 후보(B)</span></div>
+        <div><b>${rows.filter(r=>r.status==='new').length}</b><span>연락 전</span></div>
+        <div><b>${month.filter(r=>r.status==='hired').length}</b><span>이번 달 위촉</span></div>
+      </div>
+      <div class="tools">
+        ${[['all','전체'],['todo','연락 전'],['A','A 채용'],['B','B 상담'],['C','C 관계']].map(([k,l])=>`<button data-f="${k}" class="${filter===k?'on':''}">${l}</button>`).join('')}
+        <span style="flex:1"></span>
+        ${[['new','최신순'],['a','A점수순'],['b','B점수순']].map(([k,l])=>`<button data-s="${k}" class="${sort===k?'on':''}">${l}</button>`).join('')}
+      </div>
+      <div class="tbl"><table><thead><tr><th>신청</th><th>유형</th><th>A/B</th><th>이름·연락처</th><th>원하는 것 / 걱정</th><th>걸리는 것</th><th>수신</th><th>유입</th><th>상태</th><th>메모</th></tr></thead><tbody>
+      ${list.map(r=>`<tr data-id="${r.id}">
+        <td>${fmt(r.created_at)}</td>
+        <td><span class="t t${r.type}">${r.type}</span><div class="small">${TY[r.type]}</div></td>
+        <td>${r.score_a} / ${r.score_b}</td>
+        <td><b>${esc(r.name)}</b> <span class="small">${esc(r.age_band||'')}</span><br><a href="tel:${esc(r.phone)}">${ph(esc(r.phone))}</a>
+          <details><summary>응답 전체</summary><ol class="ans">${Object.entries(r.answers||{}).map(([k,v])=>`<li value="${esc(k)}">${esc(Array.isArray(v)?v.join(', '):v)}</li>`).join('')}</ol></details></td>
+        <td>${esc(r.q1)}<div class="small">${esc(r.q7)}</div></td>
+        <td>${esc(r.q10)}</td>
+        <td class="small">채용 ${r.recruit_ok?'O':'X'}<br>상담 ${r.consult_ok?'O':'X'}<br>마케팅 ${r.marketing_ok?'O':'X'}</td>
+        <td class="small">${esc(r.source)}</td>
+        <td><select data-k="status">${Object.entries(ST).map(([k,l])=>`<option value="${k}" ${r.status===k?'selected':''}>${l}</option>`).join('')}</select></td>
+        <td><textarea data-k="memo" maxlength="500">${esc(r.memo||'')}</textarea></td></tr>`).join('') || '<tr><td colspan="10" class="small">아직 신청이 없어요.</td></tr>'}
+      </tbody></table></div>
+      <p class="small" style="margin-top:12px">수신 X인 사람에게는 해당 안내 연락을 하지 않아요.</p>`;
+    app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { filter = b.dataset.f; draw(); });
+    app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sort = b.dataset.s; draw(); });
+    app.querySelectorAll('[data-k]').forEach(el => el.onchange = async () => {
+      const id = el.closest('tr').dataset.id, k = el.dataset.k, v = el.value;
+      const { error } = await sb.from('oneul_responses').update({ [k]: v, updated_at: new Date().toISOString() }).eq('id', id);
+      if (error) { alert('저장하지 못했어요.'); return; }
+      const r = rows.find(x => x.id === id); if (r) r[k] = v;
+    });
+    app.querySelector('#csv').onclick = () => {
+      const head = ['신청일시','유형','A점수','B점수','이름','연락처','나이대','원하는것','걱정','걸리는것','채용수신','상담수신','마케팅수신','유입','상태','메모'];
+      const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      const lines = [head.join(',')].concat(list.map(r => [fmt(r.created_at), r.type, r.score_a, r.score_b, r.name, ph(r.phone), r.age_band, r.q1, r.q7, r.q10, r.recruit_ok?'O':'X', r.consult_ok?'O':'X', r.marketing_ok?'O':'X', r.source, ST[r.status], r.memo].map(q).join(',')));
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type:'text/csv' })); a.download = 'oneul-진단신청.csv'; a.click();
+    };
+  }
+  document.getElementById('out').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  load();
+})();
+</script>
+</body>
+</html>

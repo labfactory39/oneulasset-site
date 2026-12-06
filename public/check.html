@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나의 '일하는 이유' 진단 | 오늘에셋</title>
+<meta name="description" content="11개 질문에 답하면 지금 내 상황에서 돈과 일을 어떻게 설계하면 좋을지 기초 진단표를 보내드려요.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Inter:wght@800;900&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+body{background:var(--soft)}
+main{max-width:640px;margin:0 auto;padding:24px 16px 120px}
+.card{background:#fff;border-radius:20px;padding:32px 24px;box-shadow:0 1px 2px rgba(11,18,32,.06)}
+.kicker{color:var(--brand);font-weight:700;font-size:15px;margin-bottom:10px}
+.start h1{font-size:30px;line-height:1.35;font-weight:900;letter-spacing:-1px}
+.start h1 span{color:var(--brand)}
+.lead{font-size:17px;color:var(--sub);margin:16px 0 20px}
+.notice{background:var(--soft);border-radius:12px;padding:16px;font-size:14px;color:var(--sub);margin-bottom:20px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:10px 0;cursor:pointer}
+.agree input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--brand)}
+.agree small{color:var(--mute)}
+.terms{font-size:14px;color:var(--sub);margin:0 0 6px 32px}
+.terms summary{cursor:pointer;color:var(--mute);text-decoration:underline}
+.terms ul{padding-left:18px;margin:8px 0}
+.wide{width:100%;margin-top:16px}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.brand-mini{font-weight:900;font-size:18px}.brand-mini b{color:var(--brand)}
+.count{color:var(--mute);font-size:15px}
+.bar{display:flex;gap:6px;margin-bottom:28px}
+.bar i{flex:1;height:6px;border-radius:3px;background:#e3e7ee}
+.bar i.on{background:var(--brand)}
+.qlabel{color:var(--brand);font-weight:700;font-size:15px;margin-bottom:8px}
+.card h2{font-size:23px;line-height:1.45;font-weight:900;letter-spacing:-.5px}
+.qsub{color:var(--mute);font-size:15px;margin-top:8px}
+.opts{margin-top:22px;border-top:1px solid var(--line)}
+.opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:18px 12px;font:inherit;cursor:pointer;color:var(--ink)}
+.opt b{display:block;font-size:17px;font-weight:500}
+.opt small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.opt .mark{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #9aa3b2;margin-top:2px}
+.opt .mark.sq{border-radius:6px}
+.opt.sel{background:#eef3ff}
+.opt.sel .mark{border-color:var(--brand);background:var(--brand);box-shadow:inset 0 0 0 3px #fff}
+.hint{margin-top:16px;background:#eef3ff;color:#1e3a8a;border-radius:12px;padding:14px 16px;font-size:15px}
+.answer{background:#0b1220;color:#fff;border-radius:16px;padding:20px;margin-bottom:24px}
+.answer .a-q{color:#9fb6ff;font-weight:700;margin-bottom:6px}
+.navrow{display:flex;gap:10px;margin-top:24px}
+.navrow .btn-ghost{flex:1}.navrow .btn-dark,.navrow .btn-primary{flex:2}
+.must{color:#c2410c;font-weight:700;font-size:15px;margin-top:18px}
+.field{display:block;font-size:15px;font-weight:700;margin-top:18px}
+.field input,.field select{display:block;width:100%;height:54px;margin-top:8px;border:1px solid #d5dae4;border-radius:12px;padding:0 16px;font:inherit;font-weight:400;font-size:17px;background:#fff}
+.err{color:#b91c1c;font-size:15px;min-height:22px;margin-top:10px}
+.rtitle{font-size:26px;line-height:1.4;font-weight:900;letter-spacing:-.5px;margin-top:4px}
+.who{color:var(--mute);margin:10px 0 8px}
+.rsec{border-top:1px solid var(--line);padding:22px 0 4px}
+.rsec h3{font-size:19px;font-weight:900;margin-bottom:10px}
+.rsec h3 span{color:var(--brand);margin-right:10px;font-family:Inter,sans-serif}
+.rsec p{color:var(--sub);margin-bottom:8px}
+.rsec .big{font-size:19px;font-weight:700;color:var(--ink)}
+.rsec .src{font-size:13px;color:var(--mute)}
+.have{padding:0;list-style:none;margin:0 0 10px}
+.have li{padding:6px 0;color:var(--sub)}.have li b{display:block;color:var(--ink);font-size:14px}
+.preview{background:#fff7ed;color:#9a3412;border-radius:10px;padding:10px 14px;font-size:14px;margin-top:16px}
+.prefs{background:var(--soft);border-radius:14px;padding:18px;margin-top:22px}
+.ptitle{font-weight:700;margin-bottom:6px}
+.tg{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:16px;cursor:pointer}
+.tg input{width:22px;height:22px;accent-color:var(--brand)}
+.psave{font-size:14px;color:var(--mute);min-height:20px}
+.btn-kakao{background:#fee500;color:#191600}
+.ticker{position:fixed;left:0;right:0;bottom:0;background:#0b1220;color:#dbe4ff;text-align:center;font-size:14px;padding:12px 16px}
+@media print{.top,.ticker,.no-print{display:none!important}body{background:#fff}main{padding:0}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="./">오늘<span>에셋</span></a><a href="./" style="font-size:15px;text-decoration:none;color:#5b6577">홈으로</a></div></header>
+<main><div id="app" aria-live="polite"></div></main>
+<div class="ticker" id="ticker" hidden></div>
+<noscript><p style="text-align:center;padding:40px">설문을 진행하려면 자바스크립트를 켜 주세요.</p></noscript>
+<script src="assets/vendor/supabase.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/check.js"></script>
+</body>
+</html>

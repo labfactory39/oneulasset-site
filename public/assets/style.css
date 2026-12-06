@@ -1,0 +1,22 @@
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Noto Sans KR',system-ui,sans-serif;color:#0b1220;background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:root{--brand:#1d4ed8;--ink:#0b1220;--sub:#3b4557;--mute:#5b6577;--line:#e5e8ef;--soft:#f5f7fb}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900;letter-spacing:-.5px;text-decoration:none}
+.logo span{color:var(--brand)}
+.nav{display:flex;gap:24px;flex-wrap:wrap;align-items:center;font-size:15px}
+.nav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:17px;cursor:pointer;text-decoration:none}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid #d5dae4}
+.btn:disabled{background:#c9cfdb;color:#fff;cursor:not-allowed}
+.eyebrow{font-family:Inter,sans-serif;font-size:14px;font-weight:800;color:var(--brand);letter-spacing:2px}
+.foot{background:var(--ink);color:#a9b3c4;font-size:14px;padding:40px 0}
+.foot b{color:#fff;font-size:17px}
+.foot a{color:#a9b3c4}
