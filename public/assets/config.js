@@ -2,8 +2,8 @@
    ─ 비어 있는 값은 화면에 나오지 않아요. 확인된 실제 수치만 채워 주세요. */
 window.APP_CONFIG = {
   // Supabase (Project Settings > API). 비워 두면 '미리보기 모드'로 동작하고 응답은 저장되지 않아요.
-  supabaseUrl: '',
-  supabaseKey: '',
+  supabaseUrl: 'https://tytspkgphykuvmuurqqd.supabase.co',
+  supabaseKey: 'sb_publishable_wsRieozStJQZSygro2I4pg_G_cvp-fa',
 
   // 카카오톡 채널 (심사 통과 후 채널 URL 입력, 예: https://pf.kakao.com/_xxxxx)
   kakaoChannelUrl: '',
@@ -18,6 +18,6 @@ window.APP_CONFIG = {
   bizNo: '426-88-02625',
   affiliation: '에즈금융서비스 로드지점',
   privacyOfficer: '정상균',
-  contact: '',               // 문의 연락처 (이메일 또는 카카오톡 채널)
+  contact: 'support@oneulasset.com',               // 문의 연락처 (이메일 또는 카카오톡 채널)
   retention: '수집일로부터 1년'  // 개인정보 보관 기간 — 회사 정책에 맞게 확인
 };
