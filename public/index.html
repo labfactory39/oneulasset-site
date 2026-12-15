@@ -33,25 +33,16 @@ body{background:var(--paper);word-break:keep-all;overflow-wrap:anywhere}
 .hero h1{font-size:clamp(28px,7.4vw,40px);line-height:1.28;font-weight:900;letter-spacing:-1.2px;margin-top:16px}
 .meta{margin-top:14px;color:var(--mute);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 12px}
 .meta b{color:var(--ink)}
+.intro{margin-top:20px;font-size:16.5px;line-height:1.85;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .hero .acts{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
 .hero .btn{min-height:48px;font-size:16px;padding:0 20px;flex:1 1 auto}
 
 .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin-top:16px}
 .box h2{font-size:15px;font-weight:800;color:var(--mute);letter-spacing:.3px}
-.nums{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin-top:14px}
-.nums div span{display:block;font-size:13px;color:var(--mute)}
-.nums div b{display:block;font-size:19px;font-weight:900;letter-spacing:-.4px;margin-top:2px}
-.nums div.hl b{color:#b42318}
-.nums small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
-.tl{list-style:none;margin:14px 0 0;padding:0;border-left:2px solid var(--line)}
-.tl li{position:relative;padding:0 0 14px 18px;font-size:15px;line-height:1.6;color:var(--sub)}
-.tl li:last-child{padding-bottom:0}
-.tl li:before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
-.tl li b{display:block;color:var(--ink);font-size:13px;font-weight:800}
 .toc{list-style:none;margin:10px 0 0;padding:0;counter-reset:t}
 .toc li a{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:16px}
 .toc li:last-child a{border-bottom:0}
-.toc li a i{font-style:normal;color:var(--accent);font-weight:800;min-width:18px}
+.toc li a i{font-style:normal;color:var(--accent);font-weight:800;min-width:24px;font-variant-numeric:tabular-nums}
 
 article{padding:24px 0 8px}
 article section{padding-top:36px}
@@ -61,7 +52,6 @@ article p{font-size:17.5px;line-height:1.9;color:#1f2733;margin-top:18px}
 .callout{background:#fff;border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:6px 18px 18px;margin-top:20px}
 .signoff{margin-top:32px;text-align:right;color:var(--mute);font-size:15px}
 .signoff b{display:block;color:var(--ink);font-size:18px;margin-top:2px}
-.note{font-size:13px;color:var(--mute);margin-top:28px;line-height:1.7}
 
 /* Q&A */
 #qa{padding:56px 0 40px;margin-top:40px;background:#fff;border-top:1px solid var(--line)}
@@ -90,11 +80,27 @@ article p{font-size:17.5px;line-height:1.9;color:#1f2733;margin-top:18px}
 .k.question{background:#e8effc;color:#1f4fa8}.k.request{background:#fff4e0;color:#8a5a00}.k.cheer{background:#e9f7ef;color:#1d6b3f}
 .q .d{color:var(--mute);font-size:13px;margin-left:auto}
 .q .b{margin-top:10px;font-size:16px;line-height:1.75;white-space:pre-wrap}
-.ans{margin-top:14px;background:#f3f6fc;border-radius:14px;padding:14px 16px}
-.ans .who{font-size:13px;font-weight:800;color:var(--accent)}
-.ans .who span{color:var(--mute);font-weight:500;margin-left:6px}
+.sec{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;margin-top:12px;background:#fff;border:1px solid #d5dae4;border-radius:12px;padding:12px 14px;cursor:pointer}
+.sec input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.sec span{font-weight:800;font-size:15px}
+.sec small{grid-column:2;font-size:12.5px;color:var(--mute);line-height:1.5}
+.sec:has(input:checked){border-color:var(--ink);background:#f6f7f9}
+.locked{margin-top:10px;font-size:15px;color:var(--mute);background:var(--soft);border-radius:12px;padding:12px 14px}
+.locked button{display:block;margin-top:8px;border:0;background:none;padding:0;font:inherit;font-size:14px;font-weight:700;color:var(--accent);cursor:pointer}
+.k.secret{background:#111827;color:#fff}
+.thread{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.ans{position:relative;margin-left:14px;background:#f3f6fc;border-radius:14px;padding:12px 14px}
+.ans:before{content:"";position:absolute;left:-12px;top:6px;width:8px;height:14px;border-left:2px solid #c9d3e6;border-bottom:2px solid #c9d3e6;border-bottom-left-radius:6px}
+.ans .who{font-size:13px;font-weight:800;color:var(--ink);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ans .who em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--accent);border-radius:5px;padding:1px 6px}
+.ans .who span{color:var(--mute);font-weight:500}
 .ans .txt{margin-top:6px;font-size:16px;line-height:1.75;white-space:pre-wrap}
 .ans .txt a{color:var(--accent)}
+.ans .rt{display:flex;gap:12px;margin-top:8px}
+.ans .rt button{border:0;background:none;padding:0;font:inherit;font-size:13px;color:var(--mute);text-decoration:underline;cursor:pointer}
+.files audio,.files video{display:block;width:100%;max-width:100%;border-radius:10px}
+.files .media{flex:1 1 100%}
+.files .media span{display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}
 .wait{margin-top:12px;font-size:13px;color:var(--mute)}
 .files{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:10px}
 .files a.img{display:block;width:96px;height:96px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
@@ -114,7 +120,9 @@ article p{font-size:17.5px;line-height:1.9;color:#1f2733;margin-top:18px}
 .adminbar .col{display:flex;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
 .adminbar b{color:#fde68a}
 .adminbar button{margin-left:auto;border:1px solid #4b5563;background:none;color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px}
-.adm{margin-top:14px;border-top:1px dashed #d5dae4;padding-top:14px}
+.adm{margin-top:12px;border-top:1px dashed #d5dae4;padding-top:12px}
+.adm.inline{margin:8px 0 0;border:0;padding:0}
+.adm .lbl{font-size:13px;font-weight:800;color:var(--mute);margin-bottom:6px}
 .adm textarea{min-height:110px;font-size:15px}
 .adm .fl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .adm .fl span{display:inline-flex;gap:6px;align-items:center;background:var(--soft);border-radius:8px;padding:4px 8px;font-size:13px}
@@ -139,7 +147,7 @@ dialog .btn{width:100%;margin-top:12px;min-height:48px;font-size:16px}
 .foot{padding:32px 0 96px}
 .foot .col{font-size:13px;line-height:1.8}
 .foot a{color:#a9b3c4}
-@media (min-width:720px){.hero{padding-top:80px}.nums{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:720px){.hero{padding-top:80px}}
 </style>
 </head>
 <body>
@@ -148,127 +156,95 @@ dialog .btn{width:100%;margin-top:12px;min-height:48px;font-size:16px}
   <a class="logo" href="./"><span>오늘</span>에셋</a>
   <nav><a href="#body">본문</a><a class="qa" href="#qa">Q&amp;A</a></nav>
 </div></header>
-<div class="adminbar" id="adminbar" hidden><div class="col"><span>관리자 모드 · 답변 대기 <b id="pending">0</b>개</span><button id="logout">로그아웃</button></div></div>
+<div class="adminbar" id="adminbar" hidden><div class="col"><span>관리자 모드 · 답글 대기 <b id="pending">0</b>개</span><button id="logout">로그아웃</button></div></div>
 
 <main>
 <div class="col">
   <section class="hero">
     <span class="tag">입장문</span>
     <h1>분양가 착오와<br>거래 종료에 관한 입장문</h1>
-    <p class="meta"><span>2026년 12월 15일</span><span>작성자 <b>정상균</b></span><span id="rt">읽는 데 약 8분</span></p>
+    <p class="meta"><span>2026년 12월 15일</span><span>작성자 <b>정상균</b></span><span id="rt">읽는 데 약 9분</span></p>
+    <p class="intro">분양가 착오와 거래 종료에 관한 제 입장문입니다. 아래 내용과 관련하여 추가로 궁금하신 사항이나 사실관계의 확인이 필요하신 분들은 댓글 또는 비밀댓글로 남겨주시기 바랍니다. 개인정보 및 제3자의 권리를 침해하지 않는 범위에서 관련 자료를 통해 성실하게 설명드리겠습니다.</p>
     <div class="acts">
       <a class="btn btn-dark" href="#body">본문 읽기</a>
-      <a class="btn btn-ghost" href="#qa">질문·자료 요청하기</a>
+      <a class="btn btn-ghost" href="#qa">댓글·비밀댓글 남기기</a>
     </div>
   </section>
 
   <div class="box">
-    <h2>숫자로 보는 핵심</h2>
-    <div class="nums">
-      <div><span>실제 낙찰가(분양가)</span><b>550,199,999원</b></div>
-      <div><span>잘못 안내한 기준</span><b>650,000,000원</b></div>
-      <div class="hl"><span>두 금액의 차이</span><b>99,800,001원</b></div>
-      <div><span>상대방이 밝힌 총 지급액</span><b>약 2억 5천만원</b><small>세부 항목은 금융자료로 대조 필요</small></div>
-    </div>
-  </div>
-
-  <div class="box">
-    <h2>지금까지의 흐름</h2>
-    <ol class="tl">
-      <li><b>2020년 12월</b>평택 개발지구 토지 공매에서 첫 필지 낙찰</li>
-      <li><b>2021년 2월</b>두 필지 추가 낙찰, 그중 한 필지를 최초 분양가로 넘기기로 구두 합의</li>
-      <li><b>2022년 7월</b>중도금 미납으로 계약해지 위험, 중도금·연체이자 5,900만원 납부</li>
-      <li><b>2023년 3월</b>신협 중도금 대출 실행</li>
-      <li><b>2026년 10월</b>토지 조성 완료 소식</li>
-      <li><b>2026년 11월 26일</b>온비드에서 실제 낙찰가를 함께 확인하고 사과</li>
-      <li><b>2026년 12월 14일</b>면담에서 상대방 입장 확인</li>
-      <li><b>2026년 12월 15일</b>입장문 게시</li>
-    </ol>
-  </div>
-
-  <div class="box">
     <h2>목차</h2>
     <ol class="toc">
-      <li><a href="#s1"><i>1</i>이 글을 쓰는 이유</a></li>
-      <li><a href="#s2"><i>2</i>사실관계</a></li>
-      <li><a href="#s3"><i>3</i>대출 지연과 계약을 지킨 과정</a></li>
-      <li><a href="#s4"><i>4</i>실제 분양가를 확인한 날</a></li>
-      <li><a href="#s5"><i>5</i>금액에 대한 서로의 입장</a></li>
-      <li><a href="#s6"><i>6</i>회사 면담과 중재안</a></li>
-      <li><a href="#s7"><i>7</i>돌아보며, 그리고 앞으로</a></li>
+      <li><a href="#s1"><i>01</i>이 글을 쓰는 이유</a></li>
+      <li><a href="#s2"><i>02</i>토지 취득과 거래의 시작</a></li>
+      <li><a href="#s3"><i>03</i>중도금 대출과 금융비용 발생 과정</a></li>
+      <li><a href="#s4"><i>04</i>분양가 착오의 확인과 대응</a></li>
+      <li><a href="#s5"><i>05</i>반환 금액에 관한 입장 차이</a></li>
+      <li><a href="#s6"><i>06</i>회사의 중재와 거래 종료 협의</a></li>
+      <li><a href="#s7"><i>07</i>이번 일을 돌아보며</a></li>
     </ol>
   </div>
 
   <article id="body">
     <section id="s1">
-      <h2><i>1</i>이 글을 쓰는 이유</h2>
+      <h2><i>01</i>이 글을 쓰는 이유</h2>
       <p>최근 제가 함께 일하던 사람들과의 관계가 달라졌고, 제가 몸담았던 조직을 떠나는 과정에서 여러 이야기가 전해지고 있습니다. 어떤 분들은 제가 왜 회사를 나오게 되었는지, 실제로 어떤 금전 문제가 있었는지 궁금해하십니다. 한 분 한 분을 만나 같은 이야기를 반복하는 대신, 제가 겪은 일을 제 입장에서 정리하고자 합니다.</p>
-      <div class="callout">
-        <p>먼저 분명히 말씀드립니다. 제가 토지의 실제 분양가를 잘못 안내했고, 오랜 기간 그 잘못된 금액을 기준으로 납부금과 이자를 계산했습니다. 상대방이 저를 신뢰하고 돈을 지급했다는 점에서 그분이 느낀 실망과 불신 그리고 비난 역시 이해합니다. 잘못 안내한 사실을 부정하거나 책임을 피하려는 글이 아닙니다.</p>
-      </div>
+      <div class="callout"><p>먼저 분명히 말씀드립니다. 제가 토지의 실제 분양가를 잘못 안내했고, 오랜 기간 그 잘못된 금액을 기준으로 납부금과 이자를 계산했습니다. 상대방이 저를 신뢰하고 돈을 지급했다는 점에서 그분이 느낀 실망과 불신 그리고 비난 역시 이해합니다. 잘못 안내한 사실을 부정하거나 책임을 피하려는 글이 아닙니다.</p></div>
       <p>그러나 잘못된 금액을 안내한 사실과 처음부터 차액을 취할 목적으로 상대방을 속였다는 주장은 다릅니다. 또한 잘못된 계산으로 발생한 과납액을 반환하는 문제와, 해당 부동산에 들어간 투자 비용 전체를 제가 부담해야 하는 문제도 서로 다르다고 생각합니다.</p>
       <p>이 글에는 제가 인정하는 사실뿐 아니라 상대방이 면담에서 제시한 주장, 회사 측의 판단도 포함했습니다. 상대방의 입장은 2026년 12월 14일 면담에서 확인한 발언을 중심으로 정리했습니다. 그 사람의 마음을 대신 단정하거나 하지 않은 말을 만들어내지 않겠습니다.</p>
       <p>저는 이제 기존 회사로 돌아갈 생각이 없습니다. 이 글은 복귀를 요구하거나 누군가를 비난하기 위해 쓰는 것이 아닙니다. 제게 있었던 일을 설명하고, 앞으로 제가 책임질 문제와 별도로 확인해야 할 문제를 밝히기 위한 입장문입니다.</p>
     </section>
-
     <section id="s2">
-      <h2><i>2</i>사실관계</h2>
+      <h2><i>02</i>토지 취득과 거래의 시작</h2>
       <p>2020년 12월, 저는 평택의 한 개발지구에서 진행된 토지 공매에 참여해 약 4억 7천만원에 한 필지를 낙찰받았습니다. 함께 입찰했던 지인 역시 한 필지를 받았습니다. 당시에는 부동산 시장이 활발했고, 계약을 체결하러 간 날 공인중개사로부터 비슷한 토지를 약 9억원에 매각할 수도 있다는 이야기를 들었습니다.</p>
       <p>2021년 2월, 두 번째 공매에서 저는 615,299,999원과 550,199,999원에 두 필지를 더 낙찰받았습니다. 당시 함께 일하던 후배도 공매에 참여했지만 낙찰받지 못했습니다. 그가 입찰한 금액이 6억 5천만원이었습니다.</p>
       <p>결과가 나온 날 그는 제게 한 필지를 넘겨달라고 요청했습니다. 저 역시 세 필지를 모두 보유하기에는 부담이 있었으므로, 별도 프리미엄 없이 최초 분양가 그대로 한 필지를 넘기기로 구두로 합의를 하였습니다.</p>
       <p>문제는 그때 실제 낙찰가인 5억 5,020만원이 아니라 서로가 6억 5천만원을 분양가로 생각하고 그 기준으로 돈을 계산했다는 것입니다. 정확한 차이는 99,800,001원입니다. 저는 그의 입찰 금액과 제가 넘기려던 필지의 낙찰가를 혼동했다고 기억합니다. 이후 계약금과 중도금, 대출이자를 잘못된 기준으로 계산했습니다.</p>
       <p>상대방의 입장에서는 제가 직접 입찰하고 계약서에 서명한 사람이므로 실제 가격을 알고 있었을 것이라고 의심할 수 있습니다. 특히 제가 처음부터 정확한 분양가를 알려주었어야 했다는 그의 지적에는 이견이 없습니다.</p>
-      <p>제가 고의로 차익을 남길 생각이 없었다는 설명은 당시의 거래 경위에 관한 제 진술입니다. 당시 현금으로 더 높은 가격을 받고 팔 수 있다는 사실이나 추후 명의변경 때 분양가의 공급가격이 확인된다는 점만으로 제 고의성이 없었다고 확정되는 것은 아니라고 생각합니다.</p>
+      <p>제가 고의로 차익을 남길 생각이 없었다는 설명은 당시의 거래 경위에 관한 제 진술입니다. 당시의 시장 상황과 별도의 프리미엄 없이 양도하기로 한 경위, 향후 명의변경 과정에서 실제 공급가격이 확인될 수 있다는 점 등도 당시 거래의 배경으로 함께 고려되었으면 합니다. 다만 이러한 사정만으로 모든 의문이 해소되는 것은 아니라는 점도 알고 있습니다.</p>
     </section>
-
     <section id="s3">
-      <h2><i>3</i>대출 지연과 계약을 지킨 과정</h2>
+      <h2><i>03</i>중도금 대출과 금융비용 발생 과정</h2>
       <p>이 토지는 매매대금을 한 번에 내는 방식이 아니었습니다. 계약금을 납부한 뒤 약 5개월마다 중도금을 내는 일정이었고, 시행사의 추천을 받아 금융기관에서 대출을 실행할 계획이었습니다. 그러나 추천서 발급과 대출이 지연되면서 세 필지에 대한 계약금을 몰수당하고 해지될 수 있는 상황에 놓였습니다.</p>
       <p>2022년 7월에는 중도금 미납에 따른 계약해지 위험이 있었고, 시행사 납입현황에는 7월 22일 해당 필지의 중도금과 연체이자를 포함한 총 5900만원 납부 기록이 남아 있습니다. 그 해 하반기 시행사의 협조로 추천서를 받을 수 있었고, 2023년 3월에는 신협 중도금 대출이 실행되고 추가 연체이자도 모두 납부되었습니다.</p>
-      <p>대출을 진행할 때 저는 세 필지의 약정서를 작성했습니다. 당시 제가 확인한 숫자는 분양원금이 아닌 대출금에 관한 금액들이었고, 최초 분양가 전체와 그동안 사용하던 계산 기준을 서로 대조하지 않았습니다. 계약금을 몰수당하지 않고 대출을 풀었다는 사실에 기뻤습니다. 제게 부동산을 추천받아 공매를 들어갔던 지인들이 있었고, 이 때 제가 중도금대출을 못푼다면 도의상 계약금은 책임지고 갚아주겠다고 하였었습니다. 그렇기에 중도금 대출이 풀리지 않았다면, 제 필지2개에 해당하는 1억1천만원을 잃고도 지인분들의 계약금 약 2억원을 갚아주어야하는 상황이었습니다.</p>
+      <p>대출을 진행할 때 저는 세 필지의 약정서를 작성했습니다. 당시 제가 확인한 숫자는 분양원금이 아닌 대출금에 관한 금액들이었고, 최초 분양가 전체와 그동안 사용하던 계산 기준을 서로 대조하지 않았습니다. 당시 제게 가장 시급했던 문제는 계약해지를 방지하고 중도금 대출을 정상적으로 실행하는 것이었습니다. 제게 부동산을 추천받아 공매를 들어갔던 지인들이 있었고, 이 때 제가 중도금대출을 못푼다면 도의상 계약금은 책임지고 갚아주겠다고 하였었습니다. 그렇기에 중도금 대출이 풀리지 않았다면, 제 필지2개에 해당하는 1억1천만원을 잃고도 지인분들의 계약금 약 2억원을 갚아주어야하는 상황이었습니다.</p>
       <p>이후 세 필지의 이자는 제 명의의 신협 계좌에서 자동으로 출금되었습니다. 저는 필요한 돈을 한꺼번에 넣고 부족할 때 채우는 방식으로 관리했습니다. 서로 계산했던 6억 5천만원 기준 금액과 해당 필지에서 실제 빠져나간 이자를 매월 대조하지 않았습니다. 상대방은 이 점을 납득할 수 없다고 합니다. 제 이름으로 된 대출에서 수년간 이자가 출금됐는데 실제 금액을 몰랐다는 설명은 믿기 어렵다는 것입니다.</p>
       <p>당초 예정된 25년 2월 토지 조성 일정은 지연됐고, 그 사이 금융비용은 계속 발생했습니다. 제가 당시 무엇을 알고 있었는지 판단하려면 실제 약정서, 분쟁 이전의 계산 기록, 계좌 거래를 함께 살펴보아야 합니다. 단순히 제 설명만으로 결론을 내리기를 요구하지는 않겠습니다.</p>
     </section>
-
     <section id="s4">
-      <h2><i>4</i>실제 분양가를 확인한 날</h2>
+      <h2><i>04</i>분양가 착오의 확인과 대응</h2>
       <p>2026년 10월 무렵 토지 조성 완료 소식을 전달받았습니다. 상대방이 매각 준비에 대출내역서가 필요하다고 하여 저는 신협에서 서류를 발급받아 전달했습니다. 이후 11월 26일 회사 내 스타벅스에서 그가 공매 내역을 확인하고 싶다고 하여 제 휴대폰으로 온비드에 접속했습니다.</p>
       <p>그 자리에서 실제 낙찰가가 550,199,999원이라는 사실을 함께 확인했습니다. 저는 잘못 안내한 것을 사과했습니다. 같은 날 상대방이 요청한 시행사의 용지별 납입현황도 보냈습니다. 저는 실제 분양가 기준으로 다시 계산하여 잘못 받은 금액을 반환하는 방향을 이야기했습니다.</p>
       <p>하지만 그날의 대화를 받아들이는 방식은 서로 달랐습니다. 저는 자료를 제공하고 계산을 맞춘 뒤 정산하면 된다고 생각했습니다. 상대방은 사과만으로는 부족했고 제가 먼저 정확한 계산과 지급 계획을 제시했어야 한다는 입장이었습니다. 그는 이후 대화에서 법적 문제에 관한 제 발언과 돈이 없다는 설명 때문에 더욱 신뢰하기 어려워졌다고 말했습니다.</p>
       <p>그가 불쾌해했던 것은 단순히 분양가가 달랐다는 사실만은 아니었습니다. 잘못된 가격을 믿고 오랜 기간 돈을 지급한 뒤에도 스스로 자료를 확인하고 반환을 요청해야 했다는 점이었습니다. 저는 당시 대화를 통해 그 부분을 충분히 이해하지 못했습니다.</p>
       <p>저는 처음부터 상대방의 투자 비용 전부를 개인적으로 취득하려는 목적으로 거래하지 않았다는 입장입니다. 다만 상대방과 협의가 끝나는대로 정산할 수 있기를 기다립니다. 제가 사과하고 자료를 전달했다는 사실만으로 모든 책임을 다했다고 말할 수는 없습니다.</p>
     </section>
-
     <section id="s5">
-      <h2><i>5</i>금액에 대한 서로의 입장</h2>
+      <h2><i>05</i>반환 금액에 관한 입장 차이</h2>
       <p>상대방이 제시한 자료에 따르면 처음 두 차례의 납부금은 각각 6,500만원, 합계 1억 3천만원이었습니다. 저는 그 사실을 인정합니다. 그는 이후 대출이자 등 약 1억 2천만원을 더 지급해 총 약 2억 5천만원이 들어갔다고 설명합니다. 세부 항목은 전체 금융자료로 대조해야 합니다.</p>
       <p>저는 종전 6억 5천만원 기준으로 계산하면서 제가 대신 부담한 금액이 약 3,500만원이라고 인식했습니다. 반면 상대방은 실제 분양가인 5억 5천만원을 기준으로 계산하면 자신이 오히려 받아야할 돈이 있다고 설명했습니다. 저도 그의 계산 방향이 맞다고 생각합니다.</p>
       <p>제가 인정하는 것은 실제 분양가보다 높은 기준으로 계산한 책임과 그로 인한 과납액을 정산해야 한다는 점입니다. 다만 상대방은 더 이상 토지를 인수할 생각이 없으며 거래를 종료하고 2억 5천만원 전액을 반환받고 싶다고 밝혔습니다.</p>
       <p>그의 입장에서는 처음부터 신뢰했던 가격이 잘못됐으므로 거래를 끝내고 원래 지급한 돈을 모두 돌려받고 싶을 수 있습니다. 제 입장에서는 실제 가격을 기준으로 계산해도 발생했을 정상적인 투자비용까지 제가 전부 부담해야 하는지는 별도의 문제입니다.</p>
     </section>
-
     <section id="s6">
-      <h2><i>6</i>회사 면담과 중재안</h2>
-      <p>저는 회사의 본부장님과 지점장, 상대방이 함께하는 자리에서 거래 경위와 자료를 설명했습니다. 본부장님은 제 명의로 거래를 진행했으므로 책임을 져야 한다는 말씀을 하셨고, 또한, 제가 상대방에게 사기를 치려고 한 것 같지는 않고 좋은 의도로 시작했다가 문제가 된 것 같다고 말씀하셨습니다. 그렇기에 상대방이 원하는대로 2억 5천만원을 대여금으로 설정하고, 부동산의 예정 사항과 상관없이 전액을 돌려주라고 하셨습니다. 이는 상대방의 입장에서 결과가 불확실한 법적인 공방을 벌이면서 추가로 비용을 쓰고 늦게 돈을 반환받는 것보다 시간을 당길 수 있는 방법이었습니다. 제 입장으로서는 상대방이 처음부터 달라고 하지 않았다면 가져가지 않았을 부동산에 대하여 정상적인 금융이자와 상대방이 지급했던 금액까지 중복하여 책임을 져야하는 상황이 되었으나 본부장님이 현명한 중재를 해주셨다 생각하여 감사함에 알겠다고 하였습니다.</p>
-      <p>그러나 상대방은 끝까지 신뢰가 훼손된 결과와 반환 방법을 중요하게 생각했습니다. 제가 2027년 3월 담보대출로 전환하며 추가로 3억원을 마련해야하는 상황임을 알고 있음에도 불구하고, 본인의 계약금과 대출이자 모두를 반환받기 위하여, 제가 갖고 있는 평택의 세 필지 전부 계약금과 그동안 냈던 금융이자를 몰수당하고 계약을 해지한 다음 상대방 본인의 돈을 마련하라 하였습니다.</p>
+      <h2><i>06</i>회사의 중재와 거래 종료 협의</h2>
+      <p>저는 회사의 본부장님과 지점장, 상대방이 함께하는 자리에서 거래 경위와 자료를 설명했습니다. 본부장님은 제 명의로 거래를 진행했으므로 책임을 져야 한다는 말씀을 하셨고, 또한, 제가 상대방에게 사기를 치려고 한 것 같지는 않고 좋은 의도로 시작했다가 문제가 된 것 같다고 말씀하셨습니다. 그렇기에 상대방이 원하는대로 2억 5천만원을 대여금으로 설정하고, 부동산의 예정 사항과 상관없이 전액을 돌려주라고 하셨습니다. 이는 상대방의 입장에서 결과가 불확실한 법적인 공방을 벌이면서 추가로 비용을 쓰고 늦게 돈을 반환받는 것보다 시간을 당길 수 있는 방법이었습니다. 제 입장으로서는 상대방이 처음부터 달라고 하지 않았다면 가져가지 않았을 부동산에 대하여 정상적인 금융이자와 상대방이 지급했던 금액까지 중복하여 책임을 져야하는 상황이 되었으나 저는 제게 상당한 경제적 부담이 발생하는 방안임에도 불구하고, 분쟁을 원만하게 해결하기 위해 본부장님의 중재 취지를 받아들였었습니다. 다만 구체적인 반환 조건과 지급 방법, 일정에 대해서는 추가적인 협의가 필요한 상황입니다.</p>
+      <p>그러나 상대방은 끝까지 신뢰가 훼손된 결과와 반환 방법을 중요하게 생각했습니다. 제가 2027년 3월 담보대출로 전환하며 추가로 3억원을 마련해야하는 상황임을 알고 있음에도 불구하고, 본인의 계약금과 대출이자 모두를 반환받기 위하여, 제가 갖고 있는 평택의 세 필지 전부 계약금과 그동안 냈던 금융이자를 몰수당하고 계약을 해지한 다음 상대방 본인의 돈을 마련하라 하였습니다. 면담이 끝난 후 많은 생각이 들었습니다. 당초 기대했던 부동산의 가치와 실제 사업 진행 상황이 달라졌고, 토지 조성 지연으로 예상하지 못한 금융비용도 발생했습니다. 이러한 투자 과정에서 발생한 비용과 제가 분양가를 잘못 안내하여 발생시킨 과납액을 동일한 책임으로 보아야하는지에 대해서는 여전히 고민이 남습니다. 제가 잘못한 부분에 대해서는 책임을 지되, 투자 과정에서 발생한 비용 전체의 부담에 대해서는 별도의 합리적인 판단이 필요하다고 생각합니다.</p>
       <p>저에게는 이 대화가 특히 힘들었습니다. 잘못 계산한 금액을 반환하는 것과 제가 가진 다른 토지까지 정리해 상대방의 전체 투자 비용을 부담하는 것은 다르다고 느꼈기 때문입니다. 반면 상대방이 제 자금 상황을 함께 감당해야 한다고 생각할 이유가 없다는 주장도 이해합니다.</p>
     </section>
-
     <section id="s7">
-      <h2><i>7</i>돌아보며, 그리고 앞으로</h2>
+      <h2><i>07</i>이번 일을 돌아보며</h2>
       <p>이번 일을 통해 제가 오랫동안 신뢰를 금전 관리와 혼동해 왔다는 사실을 깨달았습니다. 가까운 관계라는 이유로 약속을 구두로 남기고, 세부적인 비용을 정기적으로 공개하거나 서로 확인하지 않은 것이 큰 잘못이었습니다. 조직에 돌아가기 위해 이 사건을 유리하게 포장할 생각도 없습니다. 다만 회사에서의 판단과 금전 분쟁의 법적 책임은 구분되어야 한다고 생각합니다. 면담에서 제가 받은 질책과 다른 구성원들의 평가 역시 제가 돌아봐야 할 부분이지만, 그것으로 형사책임이나 최종 반환액이 확정되는 것은 아닙니다. 전체 거래의 종료와 나머지 투자비용의 처리, 지급 일정은 관련 자료와 법률 검토를 거쳐 협의하고자 합니다. 아직 확정되지 않은 금액과 날짜를 이 글에서 단정하지 않겠습니다.</p>
       <p>저와 상대방 사이에는 여전히 의견 차이가 있습니다. 상대방의 권리 주장 자체를 비난하지 않겠습니다. 제게도 사실과 다른 평가를 바로잡고, 제 책임의 범위를 확인할 권리가 있다고 생각합니다. 필요한 경우 정식 절차를 통해 판단받겠습니다.</p>
-      <p>저를 아껴 주셨던 분들께 실망과 걱정을 드려 죄송합니다. 이 글로 어느 한쪽을 편들거나 상대방에게 연락하고 비난해 달라는 뜻은 전혀 없습니다. 먹고 사는 것이 중요하고 당장의 회사의 분위기로 연락할 수 없지만 응원해주시는 마음도 잘 알고 있습니다. 제가 잘못한 일은 제가 책임지고, 확인이 필요한 일은 확인하여 해결하겠습니다. 이번 일을 계기로 앞으로의 삶을 더 잘 살아나갈 것 같은 기분 좋은 예감이 듭니다. 좋은 회사를 만나, 좋은 사람을 만나 행복했습니다. 감사합니다.</p>
-      <p class="signoff">2026년 12월 15일<b>정상균</b></p>
+      <p>저를 아껴 주셨던 분들께 실망과 걱정을 드려 죄송합니다. 이 글로 어느 한쪽을 편들거나 상대방에게 연락하고 비난해 달라는 뜻은 전혀 없습니다. 함께했던 시간과 그동안 나누었던 마음까지 이번 일로 부정하고 싶지는 않습니다. 먹고 사는 것이 중요하고 당장의 회사의 분위기로 연락할 수 없지만 응원해주시는 마음도 잘 알고 있습니다. 제가 잘못한 일은 제가 책임지고, 확인이 필요한 일은 확인하여 해결하겠습니다. 이번 일을 통해 배운 것들을 잊지 않고 앞으로의 삶을 더 잘 살아갈 수 있는 힘을 얻습니다. 지나온 시간이 결코 헛되지 않았다고 생각합니다. 좋은 회사를 만나고, 좋은 사람들을 만나 함께 성장할 수 있어 행복했습니다. 그동안 진심으로 감사했습니다.</p>
+      <p class="signoff">2026년 12월 15일<b>정상균 올림</b></p>
     </section>
-    <p class="note">각 장의 소제목과 위쪽의 ‘숫자로 보는 핵심’, ‘지금까지의 흐름’은 읽기 편하도록 본문 내용을 그대로 옮겨 정리한 것입니다.</p>
   </article>
 </div>
 
 <section id="qa"><div class="col">
-  <p class="tag">Q&amp;A</p>
+  <p class="tag">댓글</p>
   <h2 class="t" style="margin-top:12px">묻고 답하기</h2>
-  <p class="lead">읽으시면서 궁금한 점이나 확인하고 싶은 자료가 있으면 별명으로 남겨 주세요. 제가 답글과 자료로 답하겠습니다. 모든 질문과 답변은 누구나 볼 수 있습니다.</p>
+  <p class="lead">궁금한 점이나 확인하고 싶은 자료가 있으면 별명으로 남겨 주세요. 답글과 자료(사진·녹음 등)로 답하겠습니다.<br><b>댓글</b>은 누구나 볼 수 있고, <b>비밀댓글</b>은 쓴 분과 저만 볼 수 있습니다.</p>
 
   <form class="form" id="f" novalidate>
     <div class="kinds" id="kinds">
@@ -278,8 +254,9 @@ dialog .btn{width:100%;margin-top:12px;min-height:48px;font-size:16px}
     </div>
     <div class="row">
       <input id="nick" maxlength="20" placeholder="별명" autocomplete="nickname">
-      <input id="pw" type="password" maxlength="20" placeholder="비밀번호(삭제용, 선택)" autocomplete="new-password">
+      <input id="pw" type="password" maxlength="20" placeholder="비밀번호(선택)" autocomplete="new-password">
     </div>
+    <label class="sec"><input type="checkbox" id="secret"><span>🔒 비밀댓글로 남기기</span><small>쓴 분과 정상균만 볼 수 있어요. 비밀번호(4자 이상)로 내용과 답글을 확인해요.</small></label>
     <textarea id="msg" maxlength="1000" placeholder="궁금한 점이나 보고 싶은 자료를 적어 주세요."></textarea>
     <div class="cnt"><span id="cnt">0</span> / 1000</div>
     <p class="rule">실명·연락처 같은 개인정보나 특정인을 비방하는 글은 숨김 처리될 수 있어요. 비밀번호를 적어 두면 나중에 직접 지울 수 있어요.</p>
@@ -289,8 +266,8 @@ dialog .btn{width:100%;margin-top:12px;min-height:48px;font-size:16px}
 
   <div class="tabs" id="tabs">
     <button data-f="all" class="on">전체 <span></span></button>
-    <button data-f="done">답변 완료 <span></span></button>
-    <button data-f="wait">답변 대기 <span></span></button>
+    <button data-f="done">답글 있음 <span></span></button>
+    <button data-f="wait">답글 대기 <span></span></button>
     <button data-f="cheer">응원 <span></span></button>
   </div>
   <div class="list" id="list"><p class="empty">불러오는 중…</p></div>
@@ -320,6 +297,6 @@ dialog .btn{width:100%;margin-top:12px;min-height:48px;font-size:16px}
 
 <script src="assets/vendor/supabase.js"></script>
 <script src="assets/config.js?v=3"></script>
-<script src="assets/qna.js?v=1"></script>
+<script src="assets/qna.js?v=2"></script>
 </body>
 </html>
