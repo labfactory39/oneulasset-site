@@ -22,7 +22,7 @@ body{background:var(--paper);word-break:keep-all;overflow-wrap:anywhere}
 .progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:30;transition:width .1s linear}
 .top{background:rgba(251,250,247,.92);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px)}
 .top .wrap{padding-top:12px;padding-bottom:12px;flex-wrap:nowrap}
-.logo{font-size:19px}
+.logo{font-size:19px;white-space:nowrap}
 .top nav{display:flex;gap:6px}
 .top nav a{font-size:14px;font-weight:700;text-decoration:none;padding:8px 12px;border-radius:999px;color:var(--sub)}
 .top nav a.qa{background:var(--ink);color:#fff}
@@ -153,7 +153,7 @@ dialog .btn{width:100%;margin-top:12px;min-height:48px;font-size:16px}
 <body>
 <div class="progress" id="bar"></div>
 <header class="top"><div class="wrap">
-  <a class="logo" href="./"><span>오늘</span>에셋</a>
+  <a class="logo" href="./"><span>분양가 착오</span> 경위</a>
   <nav><a href="#body">본문</a><a class="qa" href="#qa">Q&amp;A</a></nav>
 </div></header>
 <div class="adminbar" id="adminbar" hidden><div class="col"><span>관리자 모드 · 답글 대기 <b id="pending">0</b>개</span><button id="logout">로그아웃</button></div></div>
